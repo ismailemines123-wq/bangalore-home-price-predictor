@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangalore Home Price Predictor</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">🏠 BHP<span class="logo-accent">redictor</span></span>
+      <p class="tagline">Estimation de prix immobilier à Bangalore</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="form-title">
+      <h1 id="form-title">Estimez le prix d'un bien</h1>
+      <p class="subtitle">Renseignez les caractéristiques du bien pour obtenir une estimation instantanée basée sur notre modèle de machine learning.</p>
+
+      <form id="predict-form" novalidate>
+        <div class="field">
+          <label for="sqft">Surface (sqft)</label>
+          <input type="number" id="sqft" name="sqft" min="1" step="1" placeholder="ex: 1200" required>
+          <span class="error-msg" id="sqft-error"></span>
+        </div>
+
+        <div class="field-group">
+          <div class="field">
+            <label for="bhk">Chambres (BHK)</label>
+            <select id="bhk" name="bhk" required>
+              <option value="" disabled selected>Choisir</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <span class="error-msg" id="bhk-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="bath">Salles de bain</label>
+            <select id="bath" name="bath" required>
+              <option value="" disabled selected>Choisir</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+            <span class="error-msg" id="bath-error"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">Quartier</label>
+          <select id="location" name="location" required disabled>
+            <option value="" selected>Chargement des quartiers...</option>
+          </select>
+          <span class="error-msg" id="location-error"></span>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-text">Estimer le prix</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+
+      <div id="result" class="result" hidden>
+        <span class="result-label">Prix estimé</span>
+        <span class="result-value" id="result-value"></span>
+      </div>
+
+      <div id="banner" class="banner" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Projet pédagogique — modèle de régression entraîné sur des données immobilières de Bangalore.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
